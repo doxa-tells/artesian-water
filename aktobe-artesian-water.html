@@ -178,7 +178,28 @@ footer{margin-top:auto;width:100%;padding:22px;border-top:1px solid var(--hair-l
   .ph::after,.scrollcue .line{animation:none}
   main{scroll-snap-type:none}
 }
+
+/* ---------- preloader ---------- */
+#loader{position:fixed;inset:0;z-index:100}
+#loader .shutter{position:absolute;left:0;width:100%;height:50.5%;background:var(--ink);transition:transform 1.1s cubic-bezier(.77,0,.18,1)}
+#loader .shutter.top{top:0}
+#loader .shutter.bot{bottom:0}
+#loader .load-mark{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;color:var(--t-light);font-family:var(--disp);font-weight:700;font-size:15px;letter-spacing:.4em;text-indent:.4em;transition:opacity .4s}
+#loader .load-line{width:120px;height:1px;background:rgba(255,255,255,.14);overflow:hidden;position:relative}
+#loader .load-line::after{content:"";position:absolute;inset:0;background:var(--aqua);transform:translateX(-100%);animation:loadslide 1.4s ease-in-out infinite}
+@keyframes loadslide{to{transform:translateX(100%)}}
+#loader.open .load-mark{opacity:0}
+#loader.open .shutter.top{transform:translateY(-101%)}
+#loader.open .shutter.bot{transform:translateY(101%)}
+body.loading main{overflow:hidden}
+@media(prefers-reduced-motion:reduce){#loader .shutter{transition:none}#loader .load-line::after{animation:none}}
 </style>
+
+<div id="loader" aria-hidden="true">
+  <div class="shutter top"></div>
+  <div class="shutter bot"></div>
+  <div class="load-mark">KRISTALL<span class="load-line"></span></div>
+</div>
 
 <nav>
   <a class="mark" href="#hero">KRISTALL</a>
@@ -328,6 +349,28 @@ footer{margin-top:auto;width:100%;padding:22px;border-top:1px solid var(--hair-l
 
 <script>
 document.documentElement.classList.add('js');
+document.body.classList.add('loading');
+
+/* preloader: fonts + images + hero video, then open shutters */
+(function(){
+  const loader=document.getElementById('loader');
+  const vid=document.querySelector('#hero video');
+  const waits=[document.fonts?document.fonts.ready.catch(()=>{}):Promise.resolve()];
+  document.querySelectorAll('img.bg').forEach(i=>waits.push(i.decode?i.decode().catch(()=>{}):Promise.resolve()));
+  waits.push(new Promise(r=>{
+    if(!vid||vid.readyState>=3)return r();
+    vid.addEventListener('canplaythrough',r,{once:true});
+    vid.addEventListener('error',r,{once:true});
+  }));
+  Promise.race([Promise.all(waits),new Promise(r=>setTimeout(r,8000))]).then(()=>{
+    setTimeout(()=>{
+      if(vid){try{vid.currentTime=0;const pl=vid.play();pl&&pl.catch(()=>{})}catch(e){}}
+      loader.classList.add('open');
+      document.body.classList.remove('loading');
+      setTimeout(()=>loader.remove(),1300);
+    },300);
+  });
+})();
 
 /* reveal on scroll */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2});
