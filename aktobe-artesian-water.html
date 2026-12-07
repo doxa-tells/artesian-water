@@ -1,3 +1,9 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071823">
 <title>Kristall Artesian Water</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Manrope:wght@300;400;500;600&display=swap">
@@ -193,7 +199,58 @@ footer{margin-top:auto;width:100%;padding:22px;border-top:1px solid var(--hair-l
 #loader.open .shutter.bot{transform:translateY(101%)}
 body.loading main{overflow:hidden}
 @media(prefers-reduced-motion:reduce){#loader .shutter{transition:none}#loader .load-line::after{animation:none}}
+
+/* ---------- mobile ---------- */
+@media(max-width:840px){
+  main{scroll-snap-type:y proximity}
+  .slide{scroll-snap-stop:normal}
+  .linebg .inner{align-self:flex-end;max-width:100%;padding-bottom:58px;gap:14px}
+  #still img.bg,#sparkling img.bg{object-position:68% center}
+  #still .veil{background:linear-gradient(0deg,rgba(240,248,250,.95) 0%,rgba(240,248,250,.62) 42%,rgba(240,248,250,.04) 74%)}
+  #sparkling .veil{background:linear-gradient(0deg,rgba(7,24,35,.92) 0%,rgba(7,24,35,.5) 48%,rgba(7,24,35,.04) 78%)}
+  #source .inner{padding-bottom:64px}
+  #contacts{padding:84px 16px 0}
+  .order{gap:26px;align-items:stretch}
+  .order-info{gap:14px;flex-basis:100%}
+  .order-form{max-width:none}
+  .contact-grid{gap:16px 32px}
+  footer{padding:16px;flex-wrap:wrap;row-gap:4px;text-align:center}
+}
+@media(max-width:640px){
+  nav{padding:16px 18px}
+  nav .links{gap:16px}
+  nav .links a:nth-child(1){display:none}
+  #hero h1{font-size:2.55rem;line-height:1.2}
+  h2{font-size:1.72rem}
+  .lede{font-size:1.05rem}
+  .copy{font-size:14.5px;line-height:1.6}
+  .eyebrow{font-size:10px;letter-spacing:.26em}
+  .depth{gap:22px;flex-wrap:wrap;margin-top:4px}
+  .depth .v{font-size:1.55rem}
+  .stats{grid-template-columns:1fr;gap:15px;padding-top:18px}
+  .stats .v{font-size:1.7rem}
+  .stats .k{margin-top:2px;max-width:none}
+  #craft .inner{padding-bottom:56px;gap:18px}
+  #purity .inner{padding:28px 20px 44px;gap:16px}
+  #purity .half.photo{min-height:34vh}
+  .minerals .row{padding:10px 2px}
+  .minerals .name{font-size:13.5px}
+  .minerals .val{font-size:17px}
+  #philosophy .inner{padding:30px 20px 46px;gap:18px}
+  #philosophy .half.photo{min-height:34vh}
+  blockquote{font-size:1.4rem}
+  .linebg .vols{font-size:1.15rem}
+  .order-form{padding:18px 16px;gap:11px}
+  .form-title{font-size:13px}
+  .order-form input,.order-form select,.order-form textarea{font-size:16px;padding:12px}
+  .order-form button{padding:14px}
+  .contact-grid .v{font-size:14px}
+  #contacts .wordmark{font-size:1.6rem}
+  #loader .load-mark{font-size:13px;letter-spacing:.34em}
+}
 </style>
+</head>
+<body>
 
 <div id="loader" aria-hidden="true">
   <div class="shutter top"></div>
@@ -401,3 +458,5 @@ if(of){of.addEventListener('submit',e=>{e.preventDefault();
   window.open('https://wa.me/77066660050?text='+encodeURIComponent(msg),'_blank');
 })}
 </script>
+</body>
+</html>
